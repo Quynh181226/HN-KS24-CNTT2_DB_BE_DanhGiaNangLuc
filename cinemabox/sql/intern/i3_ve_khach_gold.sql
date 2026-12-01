@@ -6,5 +6,6 @@ select b.id as booking_id,
 from bookings b
 join customers c on b.customer_id=c.id
 join showtimes s on b.showtime_id=s.id
+join movies m on s.movie_id=m.id
 where b.status='CONFIRMED' and c.member_level='GOLD'
 order by b.total_amount desc, b.id asc;

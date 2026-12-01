@@ -6,6 +6,6 @@ select m.title,
 from showtimes s
 join movies m on s.movie_id=m.id
 join rooms r on s.room_id=r.id
-where time(s.start_time) between '18:00:00' and '23:59:59' and s.vailable_seats>=1
+where cast(s.start_time as time) between '18:00:00' and '23:59:59' and s.available_seats >= 1
 order by s.start_time asc, r.name asc;
 
